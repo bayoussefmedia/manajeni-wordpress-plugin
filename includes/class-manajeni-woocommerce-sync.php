@@ -955,18 +955,6 @@ class Manajeni_WooCommerce_Sync {
 
         return [
             'external_id' => (string) $order->get_id(),
-            // Informational checkout snapshot, not proof of payment or WhatsApp consent.
-            'checkout_context' => [
-                'order_number' => sanitize_text_field((string) $order->get_order_number()),
-                'currency' => strtoupper(sanitize_text_field((string) $order->get_currency())),
-                'payment_method' => sanitize_text_field((string) $order->get_payment_method()),
-                'paid' => (bool) $order->is_paid(),
-                'shipping_total' => (float) $order->get_shipping_total(),
-                'shipping_tax' => (float) $order->get_shipping_tax(),
-                'discount_total' => (float) $order->get_discount_total(),
-                'discount_tax' => (float) $order->get_discount_tax(),
-                'total' => (float) $order->get_total(),
-            ],
             'status' => sanitize_text_field($order->get_status()),
             'ordered_at' => $order->get_date_created() ? $order->get_date_created()->date('c') : current_time('c'),
             'notes' => sanitize_textarea_field((string) $order->get_customer_note()),
