@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Manajeni Connector
  * Description: Connecteur entre WordPress et Manajeni avec systeme de session securise.
- * Version: 0.6.1
+ * Version: 0.6.2
  * Author: Manajeni
  * Text Domain: manajeni-connector
  */
@@ -17,7 +17,7 @@ if (!ob_get_level()) {
 }
 
 // Constantes
-define('MANAJENI_CONNECTOR_VERSION', '0.6.1');
+define('MANAJENI_CONNECTOR_VERSION', '0.6.2');
 define('MANAJENI_CONNECTOR_PATH', plugin_dir_path(__FILE__));
 define('MANAJENI_CONNECTOR_URL', plugin_dir_url(__FILE__));
 
@@ -251,6 +251,12 @@ add_action('admin_menu', function() {
     add_submenu_page('manajeni-dashboard', 'Synchronisation', '🔄 Synchronisation', 'manage_options', 'manajeni-test-data', 'manajeni_test_data_page');
     add_submenu_page('manajeni-dashboard', 'Paramètres', '⚙️ Paramètres', 'manage_options', 'manajeni-settings', 'manajeni_settings_page');
     
+    add_submenu_page('manajeni-dashboard', 'WooCommerce Automations', 'WooCommerce Automations', 'manage_options', 'manajeni-woocommerce-automation', function() {
+        if (!current_user_can('manage_options')) wp_die('Accès non autorisé.');
+        if (!class_exists('Manajeni_Session') || !(new Manajeni_Session())->check_session()) return;
+        require MANAJENI_CONNECTOR_PATH . 'admin/views/woocommerce-automation.php';
+    });
+
     // Pages sans vérification de session
     add_submenu_page(null, 'Première connexion', null, 'manage_options', 'manajeni-first-login', 'manajeni_first_login_page');
     add_submenu_page(null, 'Configuration URL', null, 'manage_options', 'manajeni-url-config', 'manajeni_url_config_page');
