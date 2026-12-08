@@ -135,6 +135,12 @@ class Manajeni_API_Client {
         return $this->request('POST', $this->get_endpoint('orders') . '/from-woocommerce', $data);
     }
 
+    public function set_woocommerce_automation_connection($enabled) {
+        return $this->request('POST', '/woocommerce-automation/connection', [
+            'enabled' => (bool) $enabled,
+        ]);
+    }
+
     public function update_order($data) {
         return $this->update_resource($this->get_endpoint('orders'), $data);
     }
